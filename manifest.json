@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Gmail Trash Sender",
+  "version": "0.1.0",
+  "description": "Trash all messages from the sender of the currently open email in Gmail.",
+  "permissions": ["identity", "storage", "tabs"],
+  "host_permissions": [
+    "https://mail.google.com/*",
+    "https://www.googleapis.com/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Trash sender"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["content.js"]
+    }
+  ],
+  "oauth2": {
+    "client_id": "566925973229-6s6493jig2puh1b2gii2b15l7tk9enen.apps.googleusercontent.com",
+    "scopes": ["https://www.googleapis.com/auth/gmail.modify"]
+  }
+}
